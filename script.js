@@ -10,3 +10,15 @@ const amountIn = document.getElementById("amountIn");
 const convertBtn = document.getElementById("convertBtn");
 const curencyOut = document.getElementById("curencyOut");
 const amountOut = document.getElementById("amountOut");
+
+function convert(){
+    if(amountIn.value == ""){
+        alert("Firstly, enter the amount.")
+        return;
+    }
+
+    let multiplier = EUR[curencyOut.value];
+    amountOut.innerText = (amountIn.value * multiplier).toFixed(2);
+}
+
+convertBtn.addEventListener('click', convert);
